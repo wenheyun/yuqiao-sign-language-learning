@@ -1,0 +1,11 @@
+.deploy/
+.railway/
+**/.railway/
+**/node_modules/
+client/dist/
+server/client-dist/
+server/uploads/
+server/.env
+server/.env.*
+!server/.env.example
+*.log

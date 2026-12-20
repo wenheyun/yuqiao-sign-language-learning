@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="统一手语占位示意图">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eaf4ef" />
+      <stop offset="1" stop-color="#d7ebe1" />
+    </linearGradient>
+    <linearGradient id="hand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f8f74" />
+      <stop offset="1" stop-color="#1f6f5c" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)" />
+  <circle cx="320" cy="180" r="118" fill="#ffffff" opacity="0.72" />
+  <circle cx="320" cy="180" r="118" fill="none" stroke="#9ccbb9" stroke-width="3" stroke-dasharray="10 9" />
+  <g fill="url(#hand)">
+    <rect x="246" y="176" width="30" height="92" rx="15" />
+    <rect x="282" y="150" width="30" height="118" rx="15" />
+    <rect x="318" y="138" width="30" height="130" rx="15" />
+    <rect x="354" y="154" width="30" height="114" rx="15" />
+    <path d="M246 228c0 42 28 70 67 70h22c40 0 70-28 70-68v-50h-30v48c0 20-12 32-30 32h-18c-20 0-33-12-33-32v-10h-48z" />
+    <rect x="228" y="210" width="58" height="26" rx="13" transform="rotate(-38 228 210)" />
+  </g>
+  <path d="M466 120c18-10 36-10 54 0" fill="none" stroke="#2f8f74" stroke-width="7" stroke-linecap="round" />
+  <path d="M492 98l30 22-34 10" fill="none" stroke="#2f8f74" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="320" y="318" text-anchor="middle" font-family="system-ui, 'Microsoft YaHei', sans-serif" font-size="20" fill="#41685d">手语示意占位图 · 待补充授权素材</text>
+</svg>

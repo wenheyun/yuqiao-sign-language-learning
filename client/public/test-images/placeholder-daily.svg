@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="日常词汇测试占位图">
+  <title>日常词汇测试占位图</title>
+  <rect width="640" height="360" fill="#fff2e5" />
+  <rect x="24" y="24" width="592" height="312" rx="20" fill="none" stroke="#9a5b26" stroke-width="3" stroke-dasharray="12 10" />
+  <text x="320" y="148" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="54" font-weight="700" fill="#9a5b26">日常词汇</text>
+  <text x="320" y="202" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="26" fill="#9a5b26">测试占位图</text>
+  <text x="320" y="244" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" fill="#8a6542">非真实手语影像</text>
+  <text x="320" y="284" text-anchor="middle" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="18" fill="#96724f">请替换为经授权素材</text>
+</svg>

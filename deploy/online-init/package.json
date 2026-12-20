@@ -1,0 +1,17 @@
+{
+  "name": "sign-language-online-init",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "一次性线上初始化：建库建表、创建最小权限应用账号和管理员",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node init.mjs"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "mysql2": "^3.11.5"
+  }
+}

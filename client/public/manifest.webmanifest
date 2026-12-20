@@ -1,0 +1,18 @@
+{
+  "name": "语桥 · 手语学习",
+  "short_name": "语桥",
+  "description": "国家通用手语学习与手语序列辅助生成平台",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f9f7",
+  "theme_color": "#2f6f5e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
