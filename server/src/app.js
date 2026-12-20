@@ -15,6 +15,8 @@ import { sign2textRouter } from './routes/sign2text.routes.js';
 import { statsRouter } from './routes/stats.routes.js';
 import { errorHandler, notFound } from './middleware/error-handler.js';
 import { uploadsDir } from './config/uploads.js';
+import { getStoredFile } from './services/file-store.service.js';
+import { asyncHandler } from './utils/async-handler.js';
 
 export const app = express();
 
@@ -65,6 +67,16 @@ app.use('/api/stats', statsRouter);
 app.use('/api/sign2text', sign2textRouter);
 
 // 词条图片上传目录。文件名为服务端随机生成，可安全长缓存；不提供目录列表。
+app.get('/uploads/:fileName', asyncHandler(async (req, res, next) => {
+  if (!/^[a-zA-Z0-9._-]+$/.test(req.params.fileName)) return next();
+  const file = await getStoredFile(req.params.fileName);
+  if (!file) return next();
+  res.set({
+    'Content-Type': file.content_type,
+    'Cache-Control': 'public, max-age=31536000, immutable',
+  });
+  return res.send(file.content);
+}));
 app.use('/uploads', express.static(uploadsDir, {
   index: false,
   dotfiles: 'deny',

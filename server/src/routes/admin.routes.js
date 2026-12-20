@@ -1,5 +1,4 @@
 import crypto from 'node:crypto';
-import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Router } from 'express';
 import multer from 'multer';
@@ -25,8 +24,8 @@ import {
 } from '../entities/word.entity.js';
 import { importWords } from '../entities/word-import.entity.js';
 import { requireAdmin, requireAuth, requireEditor } from '../middleware/auth.js';
-import { uploadsDir } from '../config/uploads.js';
 import { PLACEHOLDER_IMAGE_URL, searchWordImage } from '../services/image-search.service.js';
+import { saveStoredFile } from '../services/file-store.service.js';
 import {
   isSafeCaptionUrl,
   isSafeImageUrl,
@@ -196,7 +195,7 @@ adminRouter.post(
     const type = detectImageType(req.file.buffer);
     if (!type) throw new HttpError(400, '图片内容不是支持的PNG、JPEG、WebP或GIF格式');
     const fileName = `${Date.now()}-${crypto.randomUUID()}.${type}`;
-    await fs.writeFile(path.join(uploadsDir, fileName), req.file.buffer, { flag: 'wx' });
+    await saveStoredFile(fileName, req.file.mimetype, req.file.buffer);
     const url = `/uploads/${fileName}`;
     await logAction(req, 'word.image_upload', 'upload', fileName, `上传词条图片 ${fileName}，大小 ${req.file.size} 字节`);
     return success(res, {

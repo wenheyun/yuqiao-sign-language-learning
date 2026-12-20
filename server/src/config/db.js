@@ -12,4 +12,7 @@ export const db = mysql.createPool({
   queueLimit: 0,
   timezone: 'Z',
   dateStrings: true,
+  ssl: process.env.DB_SSL === 'true'
+    ? { minVersion: 'TLSv1.2', rejectUnauthorized: true }
+    : undefined,
 });

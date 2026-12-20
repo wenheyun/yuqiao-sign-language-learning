@@ -174,3 +174,12 @@ INSERT IGNORE INTO `sign_category` (`id`, `category_name`, `sort`) VALUES
   (12, '交通出行', 12),
   (13, '动作行为', 13),
   (14, '公共服务', 14);
+
+-- 托管部署没有持久化本地磁盘，词条图片直接存入数据库。
+CREATE TABLE IF NOT EXISTS `stored_file` (
+  `file_name` VARCHAR(180) PRIMARY KEY,
+  `content_type` VARCHAR(64) NOT NULL,
+  `size_bytes` INT UNSIGNED NOT NULL,
+  `content` LONGBLOB NOT NULL,
+  `create_time` DATETIME DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
