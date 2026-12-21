@@ -1,9 +1,7 @@
-import fs from 'node:fs';
+import INDEX from '../data/image-index.json' with { type: 'json' };
 
 // 站内图示指纹：每张授权/自制示意图缩放为 32×32 灰度图，共 1024 个 0-255 数值。
 // 浏览器只上传这组向量，不上传原图；服务端也只保存这份静态索引。
-const indexFile = new URL('../data/image-index.json', import.meta.url);
-const INDEX = JSON.parse(fs.readFileSync(indexFile, 'utf8'));
 const SIZE = Number(INDEX.size) || 32;
 const LENGTH = SIZE * SIZE;
 const ITEMS = Array.isArray(INDEX.items) ? INDEX.items : [];
