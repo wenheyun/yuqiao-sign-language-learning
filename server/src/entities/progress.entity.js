@@ -22,8 +22,8 @@ export async function setLearned(userId, wordId, isLearned) {
   await db.execute(
     `INSERT INTO user_progress (user_id, word_id, is_learned, last_study_time)
      VALUES (?, ?, ?, CURRENT_TIMESTAMP)
-     ON DUPLICATE KEY UPDATE
-       is_learned = VALUES(is_learned),
+     ON CONFLICT (user_id, word_id) DO UPDATE SET
+       is_learned = EXCLUDED.is_learned,
        last_study_time = CURRENT_TIMESTAMP`,
     [userId, wordId, isLearned ? 1 : 0],
   );
@@ -35,7 +35,7 @@ export async function setCollected(userId, wordId, isCollect) {
   await db.execute(
     `INSERT INTO user_progress (user_id, word_id, is_collect)
      VALUES (?, ?, ?)
-     ON DUPLICATE KEY UPDATE is_collect = VALUES(is_collect)`,
+     ON CONFLICT (user_id, word_id) DO UPDATE SET is_collect = EXCLUDED.is_collect`,
     [userId, wordId, isCollect ? 1 : 0],
   );
   return findProgress(userId, wordId);

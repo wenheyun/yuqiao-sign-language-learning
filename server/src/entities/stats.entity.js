@@ -9,8 +9,8 @@ export async function getLearningStats(userId) {
   const [[progressRows], [attemptRows], [wrongRows], recentAttempts] = await Promise.all([
     db.execute(
       `SELECT
-         COALESCE(SUM(is_learned = 1), 0) AS learned_count,
-         COALESCE(SUM(is_collect = 1), 0) AS favorite_count
+         COALESCE(SUM(CASE WHEN is_learned = 1 THEN 1 ELSE 0 END), 0) AS learned_count,
+         COALESCE(SUM(CASE WHEN is_collect = 1 THEN 1 ELSE 0 END), 0) AS favorite_count
        FROM user_progress
        WHERE user_id = ?`,
       [userId],

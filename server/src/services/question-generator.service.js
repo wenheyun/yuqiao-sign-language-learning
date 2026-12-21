@@ -149,13 +149,13 @@ export async function regenerateWordTests(wordId, connection = db) {
       `INSERT INTO sign_test
         (word_id, type, question, answer, option_a, option_b, option_c, option_d)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE
-         question = VALUES(question),
-         answer = VALUES(answer),
-         option_a = VALUES(option_a),
-         option_b = VALUES(option_b),
-         option_c = VALUES(option_c),
-         option_d = VALUES(option_d)`,
+       ON CONFLICT (word_id, type) DO UPDATE SET
+         question = EXCLUDED.question,
+         answer = EXCLUDED.answer,
+         option_a = EXCLUDED.option_a,
+         option_b = EXCLUDED.option_b,
+         option_c = EXCLUDED.option_c,
+         option_d = EXCLUDED.option_d`,
       [
         word.id,
         row.type,

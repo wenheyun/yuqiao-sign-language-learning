@@ -66,7 +66,12 @@ export async function listUsers({ keyword, role, page, pageSize, offset }) {
     `SELECT id, username, nickname, role, create_time
      FROM \`user\`
      ${where}
-     ORDER BY FIELD(role, 'admin', 'sub_admin', 'user'), id ASC
+     ORDER BY CASE role
+       WHEN 'admin' THEN 1
+       WHEN 'sub_admin' THEN 2
+       WHEN 'user' THEN 3
+       ELSE 4
+     END, id ASC
      LIMIT ? OFFSET ?`,
     [...params, pageSize, offset],
   );

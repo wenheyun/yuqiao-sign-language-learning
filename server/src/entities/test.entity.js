@@ -196,9 +196,9 @@ export async function saveSubmission(userId, { attempt, wrongItems, correctTestI
       await connection.execute(
         `INSERT INTO wrong_question (user_id, test_id, wrong_count, last_answer, is_resolved)
          VALUES (?, ?, 1, ?, 0)
-         ON DUPLICATE KEY UPDATE
-           wrong_count = wrong_count + 1,
-           last_answer = VALUES(last_answer),
+         ON CONFLICT (user_id, test_id) DO UPDATE SET
+           wrong_count = wrong_question.wrong_count + 1,
+           last_answer = EXCLUDED.last_answer,
            is_resolved = 0,
            last_wrong_time = CURRENT_TIMESTAMP`,
         [userId, item.testId, item.lastAnswer],

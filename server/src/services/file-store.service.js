@@ -4,10 +4,10 @@ export async function saveStoredFile(fileName, contentType, data) {
   await db.execute(
     `INSERT INTO stored_file (file_name, content_type, size_bytes, content)
      VALUES (?, ?, ?, ?)
-     ON DUPLICATE KEY UPDATE
-       content_type = VALUES(content_type),
-       size_bytes = VALUES(size_bytes),
-       content = VALUES(content)`,
+     ON CONFLICT (file_name) DO UPDATE SET
+       content_type = EXCLUDED.content_type,
+       size_bytes = EXCLUDED.size_bytes,
+       content = EXCLUDED.content`,
     [fileName, contentType, data.length, data],
   );
 }

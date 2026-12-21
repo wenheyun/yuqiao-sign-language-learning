@@ -9,3 +9,6 @@ server/.env
 server/.env.*
 !server/.env.example
 *.log
+
+# Local Netlify folder
+.netlify

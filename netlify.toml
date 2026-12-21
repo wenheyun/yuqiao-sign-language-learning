@@ -16,7 +16,6 @@ force = true
 from = "/uploads/*"
 to = "/.netlify/functions/api/uploads/:splat"
 status = 200
-force = true
 
 [[redirects]]
 from = "/*"

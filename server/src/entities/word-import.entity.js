@@ -50,13 +50,13 @@ export async function importWords(rows) {
       await connection.query(
         `INSERT INTO sign_word (category_id, word, video_url, image_url, caption_url, description, difficulty)
          VALUES ${placeholders}
-         ON DUPLICATE KEY UPDATE
-           category_id = VALUES(category_id),
-           video_url = VALUES(video_url),
-           image_url = VALUES(image_url),
-           caption_url = VALUES(caption_url),
-           description = VALUES(description),
-           difficulty = VALUES(difficulty)`,
+         ON CONFLICT (word) DO UPDATE SET
+           category_id = EXCLUDED.category_id,
+           video_url = EXCLUDED.video_url,
+           image_url = EXCLUDED.image_url,
+           caption_url = EXCLUDED.caption_url,
+           description = EXCLUDED.description,
+           difficulty = EXCLUDED.difficulty`,
         values,
       );
     }
